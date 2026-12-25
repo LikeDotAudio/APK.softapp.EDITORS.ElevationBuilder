@@ -4,7 +4,7 @@ This manual uses ASD-STE100 Simplified Technical English.
 
 ## Purpose
 
-This editor shows one 19-inch rack, front or rear. It records what is installed at each rack unit (RU). It adds power in watts, heat in BTU/hr and weight in kg.
+This editor shows one 19-inch rack, front or rear. It records the equipment at each rack unit (RU). It adds power in watts, heat in BTU/hr and weight in kg.
 
 ## Before you start
 
