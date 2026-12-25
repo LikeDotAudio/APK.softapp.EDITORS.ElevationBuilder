@@ -144,3 +144,28 @@ The copies are generated. Do not edit them here. The source is `shared/` in the 
 ## Launcher entry and tests
 
 `display.json` names the launcher entry. `npm test` runs `node --test` (`package.json`).
+
+## Audit additions
+
+| Item | Content | Kept at |
+|---|---|---|
+| Block fields not listed above | `firstUnitMm`, `usableDepthMm`, `widthMm`, `timestamp` (ISO, set on each save) | `js/rackBlock.js:46` |
+| `installed[]` row | `id`, `name`, `startRu`, `ru`, `face` (`front`/`rear`), `category`, `powerW`, `btuHr`, `weightKg?`, `identity?`, `isFiller?`, `bimId?`, `bimRef? {part, url, rev}` | `js/rackBlock.js:170` |
+| Accepted input forms | `heightU` for `totalRu`; `devices[]` with `label`, `uPosition`, `uHeight` when there is no `installed[]`; `ref` as bench reference when there is no `rack` | `js/rackBlock.js:15` |
+| Categories | `Audio, Video, Network, Control, Test & Measurement, Power, Compute, Infrastructure, Filler, Discovered` | `js/rackBlock.js:6` |
+| Block file name | `elevation_<name lower case, other than a-z 0-9 becomes _>` | `js/rackBlock.js:67` |
+| Ids made | discovered `disc_<identity>`; library `bim_<part>_<n>`; blank `blk_<ms>_<ru>` | `js/rackBlock.js:106`, `js/rackBlock.js:171`, `js/autoBlank.js:25` |
+| Table id | `elevation-installed` | `js/elevationApp.js:312` |
+| Page global | `window.elevationApp` | `js/elevationApp.js:381` |
+| API base override | `window.APK_BIM_API` (default `/api/bim`); request `Accept: model/step, application/x-step` | `js/ifc/partTypes.js:12` |
+| SVG hook | each device is `<g class="device-group" data-id="<id>">` | `js/elevationSvg.js:85` |
+| Native schema id | `apk.rack_elevation/1`, in `APK_RackElevation.Schema` | `js/ifc/rackToIfc.js:38` |
+| IFC sets written | `APK_RackElevation {Schema, RackId, RackRef, Rig}`; `APK_Rack {RackUnits, StaticLoadRating, FirstUnitHeight, UsableDepth, RailStandard}`; `APK_RackPosition {Rack, StartUnit, RackUnits, Face}`; `APK_RackDevice {Category, Part, PartUrl, PartRevision, PartRef, Filler, Identity, DeclaredPower, DeclaredHeatDissipation}`; `APK_Identity {MacAddress}`; `APK_Part {PartId, Category, Stage}` (stub type); `APK_PowerRollup`; `APK_RackQuantities`; `Pset_ElectricalDeviceCommon`; `Pset_SpaceThermalLoad`; `Pset_FurnitureTypeCommon` | `js/ifc/rackToIfc.js:167` |
+| Identity rule | an identity that looks like an IP address is not written | `js/ifc/rackToIfc.js:258` |
+| Read error | `TypeError` when there is no `IfcElementAssembly` with ObjectType `EquipmentRack` | `js/ifc/ifcToRack.js:68` |
+
+## Audit coverage
+
+Read in full: `js/elevationApp.js`, `js/rackBlock.js`, `js/rackRollup.js`, `js/autoBlank.js`, `js/ifc/rackToIfc.js`, `js/ifc/ifcToRack.js`, `js/ifc/partTypes.js`, `js/elevationSvg.js`, `js/bimLibrary.js` (same bytes, read in EDITORS.BOM), `config/discovery.json`, `display.json`.
+Read in part: `index.html` (buttons and script tags), `scripts/` (searched for arguments and environment variables only).
+Not read: `css/`, `package.json`, `README.md`, `tests/`, `vendor/`.
